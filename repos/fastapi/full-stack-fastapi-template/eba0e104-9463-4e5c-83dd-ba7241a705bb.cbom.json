@@ -1,0 +1,492 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:cc05da97-3cb8-4803-a618-02ff541fd9d4",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-03T04:37:05.925Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "weakcrypto-manual-audit",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "fastapi/full-stack-fastapi-template",
+      "version": "aabb90126964a164e02aff39e7c385bb0598236d",
+      "bom-ref": "repo:fastapi/full-stack-fastapi-template@aabb90126964a164e02aff39e7c385bb0598236d",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/fastapi/full-stack-fastapi-template"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "weakcrypto:id",
+        "value": "eba0e104-9463-4e5c-83dd-ba7241a705bb"
+      },
+      {
+        "name": "weakcrypto:submitter",
+        "value": "AndreyJackKali"
+      },
+      {
+        "name": "weakcrypto:model",
+        "value": "gemini-3.1-pro"
+      },
+      {
+        "name": "weakcrypto:config",
+        "value": "line-verified-challenge-audit"
+      },
+      {
+        "name": "weakcrypto:asset-count",
+        "value": "5"
+      },
+      {
+        "name": "weakcrypto:builds-on",
+        "value": "0b2ad631-2202-4646-869a-b88431ee5c6f"
+      },
+      {
+        "name": "weakcrypto:rejected",
+        "value": "frontend/src/components/ui/sidebar.tsx:622"
+      },
+      {
+        "name": "weakcrypto:rejected",
+        "value": "frontend/tests/utils/random.ts:2"
+      },
+      {
+        "name": "weakcrypto:rejected",
+        "value": "frontend/tests/utils/random.ts:5"
+      },
+      {
+        "name": "weakcrypto:rejected",
+        "value": "frontend/tests/utils/random.ts:7"
+      },
+      {
+        "name": "weakcrypto:rejected",
+        "value": "frontend/tests/utils/random.ts:16"
+      },
+      {
+        "name": "weakcrypto:rejected",
+        "value": "frontend/tests/utils/random.ts:19"
+      },
+      {
+        "name": "weakcrypto:rejected",
+        "value": ".env:1"
+      },
+      {
+        "name": "weakcrypto:rejected",
+        "value": "backend/pyproject.toml:1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "HMAC-SHA256",
+      "bom-ref": "asset-hmac-sha256-jwt",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "parameterSetIdentifier": "256",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "backend/app/core/security.py",
+            "line": 19,
+            "additionalContext": "JWT HS256 algorithm constant (HMAC-SHA256)"
+          },
+          {
+            "location": "backend/app/core/security.py",
+            "line": 25,
+            "additionalContext": "jwt.encode() signing OAuth2 access token with HS256 and settings.SECRET_KEY"
+          },
+          {
+            "location": "backend/app/api/deps.py",
+            "line": 32,
+            "additionalContext": "jwt.decode() verifying access token signature with settings.SECRET_KEY and algorithms=[security.ALGORITHM] on line 33"
+          },
+          {
+            "location": "backend/app/utils.py",
+            "line": 110,
+            "additionalContext": "jwt.encode() signing password-reset token with HS256 and settings.SECRET_KEY"
+          },
+          {
+            "location": "backend/app/utils.py",
+            "line": 120,
+            "additionalContext": "jwt.decode() verifying password-reset token signature with settings.SECRET_KEY and algorithms=[security.ALGORITHM] on line 121"
+          },
+          {
+            "location": "backend/pyproject.toml",
+            "line": 19,
+            "additionalContext": "pyjwt dependency declaration for JWT HS256 operations"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/core/security.py:19=df85e56baae45065"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/core/security.py:25=f470ff95067caeb7"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/api/deps.py:32=9033cf017e329a83"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/utils.py:110=631c6a386ebeeaf0"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/utils.py:120=383b88a53d02c7c0"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/pyproject.toml:19=574a03e070458135"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Argon2id",
+      "bom-ref": "asset-argon2id",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "backend/app/core/security.py",
+            "line": 13,
+            "additionalContext": "Primary Argon2Hasher() configured first in pwdlib PasswordHash tuple"
+          },
+          {
+            "location": "backend/app/core/security.py",
+            "line": 32,
+            "additionalContext": "password_hash.verify_and_update() verifying passwords and upgrading legacy hashes to Argon2id"
+          },
+          {
+            "location": "backend/app/core/security.py",
+            "line": 36,
+            "additionalContext": "password_hash.hash() hashing all new passwords with Argon2id"
+          },
+          {
+            "location": "backend/app/crud.py",
+            "line": 12,
+            "additionalContext": "get_password_hash() hashes new user password with Argon2id (not bcrypt)"
+          },
+          {
+            "location": "backend/app/crud.py",
+            "line": 25,
+            "additionalContext": "get_password_hash() hashes updated user password with Argon2id (not bcrypt)"
+          },
+          {
+            "location": "backend/app/crud.py",
+            "line": 42,
+            "additionalContext": "Argon2id DUMMY_HASH used for constant-time user-enumeration protection"
+          },
+          {
+            "location": "backend/app/crud.py",
+            "line": 50,
+            "additionalContext": "verify_password(password, DUMMY_HASH) timing-attack mitigation against Argon2id hash"
+          },
+          {
+            "location": "backend/app/crud.py",
+            "line": 52,
+            "additionalContext": "verify_password() authenticating user and upgrading legacy bcrypt hashes to Argon2id"
+          },
+          {
+            "location": "backend/app/api/routes/private.py",
+            "line": 32,
+            "additionalContext": "get_password_hash() hashes password with Argon2id (not bcrypt)"
+          },
+          {
+            "location": "backend/app/api/routes/users.py",
+            "line": 110,
+            "additionalContext": "verify_password() checks current password before password update"
+          },
+          {
+            "location": "backend/app/api/routes/users.py",
+            "line": 117,
+            "additionalContext": "get_password_hash() hashes replacement password with Argon2id (not bcrypt)"
+          },
+          {
+            "location": "backend/pyproject.toml",
+            "line": 20,
+            "additionalContext": "pwdlib[argon2,bcrypt] dependency enabling Argon2id primary hashing"
+          },
+          {
+            "location": "backend/tests/api/routes/test_login.py",
+            "line": 157,
+            "additionalContext": "Test verifying legacy bcrypt hash upgraded to Argon2id"
+          },
+          {
+            "location": "backend/tests/api/routes/test_login.py",
+            "line": 171,
+            "additionalContext": "Test generating Argon2id hash via get_password_hash() (misattributed as bcrypt in prior skim)"
+          },
+          {
+            "location": "backend/tests/api/routes/test_login.py",
+            "line": 172,
+            "additionalContext": "Test asserting Argon2id hash prefix"
+          },
+          {
+            "location": "backend/tests/api/routes/test_login.py",
+            "line": 191,
+            "additionalContext": "Test asserting Argon2id hash remains unchanged on login"
+          },
+          {
+            "location": "backend/tests/crud/test_user.py",
+            "line": 123,
+            "additionalContext": "Test asserting CRUD authenticate upgrades hash to Argon2id"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/core/security.py:13=60f24fe9b2e86815"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/core/security.py:32=c504c89776e93a52"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/core/security.py:36=3983b554e82d1d48"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/crud.py:12=c4ad0076419df21c"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/crud.py:25=8aaf0d56252ec64e"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/crud.py:42=68a6d08d35284902"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/crud.py:50=cce1b66ef1aac54b"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/crud.py:52=31733096c9819b79"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/api/routes/private.py:32=7ef87351531cc5a0"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/api/routes/users.py:110=2332d285bdda46e7"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/api/routes/users.py:117=7dd65b94798f07bc"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/pyproject.toml:20=f4791d610936a943"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/tests/api/routes/test_login.py:157=105e87af0d30470c"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/tests/api/routes/test_login.py:171=8d42f05108ce6f94"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/tests/api/routes/test_login.py:172=d599e475a34abdaf"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/tests/api/routes/test_login.py:191=105e87af0d30470c"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/tests/crud/test_user.py:123=c115bddb5acb6be2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "bcrypt",
+      "bom-ref": "asset-bcrypt-legacy",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "backend/app/core/security.py",
+            "line": 14,
+            "additionalContext": "Legacy BcryptHasher() fallback in pwdlib PasswordHash tuple for transparent verify-and-upgrade only"
+          },
+          {
+            "location": "backend/pyproject.toml",
+            "line": 20,
+            "additionalContext": "pwdlib[argon2,bcrypt] optional bcrypt backend for legacy hash verification"
+          },
+          {
+            "location": "backend/tests/api/routes/test_login.py",
+            "line": 137,
+            "additionalContext": "Test instantiating BcryptHasher() to simulate legacy stored password"
+          },
+          {
+            "location": "backend/tests/crud/test_user.py",
+            "line": 102,
+            "additionalContext": "Test instantiating BcryptHasher() to verify legacy hash upgrade"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/core/security.py:14=786ea2b9a705d25c"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/pyproject.toml:20=f4791d610936a943"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/tests/api/routes/test_login.py:137=9282ea5d46d178c3"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/tests/crud/test_user.py:102=9282ea5d46d178c3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "TLS",
+      "bom-ref": "asset-tls-transport",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "compose.deploy.yml",
+            "line": 28,
+            "additionalContext": "Traefik Let's Encrypt ACME TLS-ALPN-01 certificate resolver (classical X.509/ECDHE)"
+          },
+          {
+            "location": "compose.deploy.yml",
+            "line": 43,
+            "additionalContext": "Traefik HTTPS TLS termination for Adminer router"
+          },
+          {
+            "location": "compose.deploy.yml",
+            "line": 55,
+            "additionalContext": "Traefik HTTPS TLS termination for backend/frontend router"
+          },
+          {
+            "location": "backend/app/utils.py",
+            "line": 49,
+            "additionalContext": "SMTP STARTTLS transport encryption (smtp_options['tls'] = True)"
+          },
+          {
+            "location": "backend/app/utils.py",
+            "line": 51,
+            "additionalContext": "SMTP implicit TLS/SSL transport encryption (smtp_options['ssl'] = True)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "weakcrypto:evidence",
+          "value": "compose.deploy.yml:28=25627cf6369b2555"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "compose.deploy.yml:43=71346e11bd4ca47d"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "compose.deploy.yml:55=c4f6e919c8f3e20d"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/utils.py:49=46e9e0b4499271ab"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/utils.py:51=77765fbaba7f3e2f"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "JWT Signing Secret (SECRET_KEY)",
+      "bom-ref": "asset-secret-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": ".env",
+            "line": 6,
+            "additionalContext": "Development default placeholder SECRET_KEY=changethis (blocked outside FASTAPI_ENV=development)"
+          },
+          {
+            "location": "backend/app/core/config.py",
+            "line": 23,
+            "additionalContext": "Required SECRET_KEY setting for HS256 JWT signing and verification"
+          },
+          {
+            "location": "backend/app/core/config.py",
+            "line": 81,
+            "additionalContext": "Runtime guard rejecting default SECRET_KEY=changethis in production deployments"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "weakcrypto:evidence",
+          "value": ".env:6=f9379f2e736f353e"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/core/config.py:23=1573ecfb8bde8c23"
+        },
+        {
+          "name": "weakcrypto:evidence",
+          "value": "backend/app/core/config.py:81=3fac8e03a7234aca"
+        }
+      ]
+    }
+  ]
+}
